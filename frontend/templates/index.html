@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Blind Signature E Voting Demo</title>
+        <link rel="stylesheet" href="/static/styles.css">
+    </head>
+    <body>
+        <main class="shell">
+            <section class="hero">
+                <div>
+                    <h1>Electronic Voting System Using Chaum Blind Signature</h1>
+                </div>
+                <button id="resetBtn" class="ghost">Reset Demo</button>
+            </section>
+            <section class="grid cards3">
+                <article class="card green">
+                    <h2>Voter Client</h2>
+                    <p>Blinds the vote locally, keeps the original vote and blinding factor private, then unblinds the authority signature.</p>
+                </article>
+                <article class="card purple">
+                    <h2>Authority Server</h2>
+                    <p>Checks eligibility and signs only the blinded message. It never sees the selected candidate.</p>
+                </article>
+                <article class="card orange">
+                    <h2>Verifier</h2>
+                    <p>Verifies the final vote and signature, stores the anonymous vote, and blocks duplicate submissions.</p>
+                </article>
+            </section>
+            <section class="panel">
+                <h2>Cast a Vote</h2>
+                <div class="formgrid">
+                    <label>Voter ID
+                        <select id="voterId">
+                            <option>VOTER001</option>
+                            <option>VOTER002</option>
+                            <option>VOTER003</option>
+                        </select>
+                    </label>
+                    <label>Candidate
+                        <select id="candidate">
+                            <option>Candidate A</option>
+                            <option>Candidate B</option>
+                            <option>Candidate C</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="actions">
+                    <button id="runFlowBtn">Run Full Blind Signature Flow</button>
+                    <button id="replayBtn" class="danger">Try Replay Attack</button>
+                </div>
+            </section>
+            <section class="grid cards2">
+                <article class="panel">
+                    <h2>Protocol Trace</h2>
+                    <ol id="trace" class="trace"></ol>
+                </article>
+                <article class="panel">
+                    <h2>Live Values</h2>
+                    <div id="values" class="values muted">Run the flow to see m, m prime, s prime and s.</div>
+                </article>
+            </section>
+            <section class="grid cards2">
+                <article class="panel">
+                    <h2>Anonymous Results</h2>
+                    <div id="results" class="results"></div>
+                </article>
+                <article class="panel">
+                    <h2>Adversary View</h2>
+                    <div class="adversary">
+                        <div><strong>Can see</strong><span>blinded message m′</span><span>blind signature s′</span><span>final vote plus signature</span></div>
+                        <div><strong>Cannot see</strong><span>original vote m</span><span>blinding factor r</span><span>private key d</span><span>link between voter and vote</span></div>
+                    </div>
+                </article>
+            </section>
+        </main>
+        <script src="/static/app.js"></script>
+    </body>
+</html>
+

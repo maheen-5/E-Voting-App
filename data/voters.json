@@ -1,0 +1,17 @@
+{
+  "VOTER001": {
+    "name": "Student Voter 1",
+    "has_requested_signature": false,
+    "has_cast_vote": false
+  },
+  "VOTER002": {
+    "name": "Student Voter 2",
+    "has_requested_signature": false,
+    "has_cast_vote": false
+  },
+  "VOTER003": {
+    "name": "Student Voter 3",
+    "has_requested_signature": false,
+    "has_cast_vote": false
+  }
+}
